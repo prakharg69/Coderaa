@@ -26,6 +26,7 @@ export const signup = async (req, res) => {
     const user = new userModel({name ,email,password:hashedPassword});
     await user.save();
     tokenMaker(user,res);
+      return res.json({ success: true, message: "User Registered Successfully" });
 
   } catch (err) {
     if (err instanceof z.ZodError) {
