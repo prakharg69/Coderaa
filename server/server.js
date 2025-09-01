@@ -14,13 +14,13 @@ app.use("/api/auth", authRouter);
 const PORT = process.env.PORT || 1000
 const startServer = async () => {
   try {
-    await ConnectDb(); // Ensure DB is connected first
+    await ConnectDb(); 
     app.listen(PORT, () => {
       console.log("Server started at",`http://localhost:${PORT}`);
     });
   } catch (err) {
     console.error("Failed to connect to DB:", err);
-    process.exit(1); // Exit if DB connection fails
+    process.exit(1); 
   }
 };
 
